@@ -55,6 +55,7 @@ export default function Loans() {
         ))}
       </div>
 
+      {!page && !error && <p className="muted">Loading…</p>}
       {error && <p className="error">Couldn't load loans: {error}</p>}
       {page && page.items.length === 0 && <p className="muted">No loans here.</p>}
 

@@ -25,3 +25,16 @@ If the backend runs on another port, create `.env.local` with
   `{"detail": ...}` errors into readable messages.
 - `src/pages/Books.jsx`, `src/pages/Members.jsx`, `src/pages/Loans.jsx`: one page
   each. Each teammate builds one page on their own branch, then merges into `main`.
+
+## What each page does
+
+- **Books**: search the 10,000 books by title or author, filter by available or on loan,
+  sort by popularity, rating, title or year, page through results, and lend an
+  available book to a member.
+- **Members**: add, search, edit and remove members. A member with a book out can't be
+  removed (the backend answers 409).
+- **Loans**: see all loans or only those out, overdue or returned, check a book back in,
+  and lend a book by searching the available ones.
+
+Each page was built on its own branch (`feature/books`, `feature/members`,
+`feature/loans`) and merged into `main`.

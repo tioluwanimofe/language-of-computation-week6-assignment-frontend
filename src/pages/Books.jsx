@@ -62,6 +62,7 @@ export default function Books() {
         </select>
       </div>
 
+      {!page && !error && <p className="muted">Loading…</p>}
       {error && <p className="error">Couldn't load books: {error}</p>}
       {page && page.items.length === 0 && <p className="muted">No books match.</p>}
 

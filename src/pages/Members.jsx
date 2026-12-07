@@ -58,6 +58,7 @@ export default function Members() {
         />
       </div>
 
+      {!page && !error && <p className="muted">Loading…</p>}
       {error && <p className="error">Couldn't load members: {error}</p>}
       {page && page.items.length === 0 && <p className="muted">No members found.</p>}
 
