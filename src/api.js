@@ -1,0 +1,20 @@
+// Shared helper for calling the backend.
+// The backend runs from its sister folder on http://127.0.0.1:8000 (see README.md).
+// To point at another URL, create .env.local with VITE_API_URL=http://127.0.0.1:8001
+export const API_URL = import.meta.env.VITE_API_URL ?? 'http://127.0.0.1:8000'
+
+export async function api(path, options = {}) {
+  const res = await fetch(`${API_URL}${path}`, {
+    headers: { 'Content-Type': 'application/json' },
+    ...options,
+  })
+  const body = res.status === 204 ? null : await res.json().catch(() => null)
+  if (!res.ok) {
+    const detail = body?.detail
+    const message = Array.isArray(detail)
+      ? detail.map((d) => `${d.loc?.at(-1)}: ${d.msg}`).join(', ')
+      : detail ?? `Request failed (${res.status})`
+    throw new Error(message)
+  }
+  return body
+}
