@@ -9,16 +9,16 @@
 .book-card img, .no-cover { width: 76px; height: 114px; object-fit: cover; border-radius: 8px; flex-shrink: 0; box-shadow: 0 6px 14px -6px rgb(0 0 0 / 0.45); }
 .no-cover { display: grid; place-items: center; background: linear-gradient(150deg, var(--accent-fill), var(--blue)); color: #fff; font: 800 34px var(--f-display); }
 .book-info { display: flex; flex-direction: column; min-width: 0; flex: 1; }
-.book-info h3 { font: 800 17px/1.2 var(--f-display); font-stretch: 88%; margin: 0; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.book-info h3 { font: 600 17px/1.25 var(--f-display); margin: 0; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .book-info p { margin: 4px 0 0; font-size: 14px; }
 .small { font: 600 12.5px var(--f-mono); }
 .book-actions { display: flex; gap: 8px; align-items: center; justify-content: space-between; margin-top: auto; padding-top: 10px; }
 .dialog-backdrop { position: fixed; inset: 0; background: rgb(6 14 28 / 0.55); backdrop-filter: blur(4px); display: grid; place-items: center; z-index: 20; animation: fade 0.2s ease both; padding: 16px; }
 .dialog { background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 20px; padding: 24px; width: min(440px, 100%); display: flex; flex-direction: column; gap: 14px; box-shadow: var(--shadow); animation: rise 0.3s ease both; }
-.dialog h2 { font: 800 24px/1.1 var(--f-display); font-stretch: 82%; margin: 0; }
+.dialog h2 { font: 700 24px/1.1 var(--f-display); margin: 0; }
 .dialog label { display: flex; flex-direction: column; gap: 6px; font: 600 12px var(--f-mono); text-transform: uppercase; letter-spacing: 0.1em; color: var(--ink-2); }
 @keyframes fade { from { opacity: 0; } }
 .book-card { border-color: var(--line); }
 .book-card:hover { border-color: var(--neon); box-shadow: var(--glow); }
-.no-cover { background: linear-gradient(150deg, var(--neon), var(--neon-3)); color: #05050a; }
-.dialog { border-color: var(--neon); box-shadow: var(--glow); }
+.no-cover { background: var(--rainbow); color: #0a0a12; }
+.dialog { background: #12111f; border-color: var(--line-2); box-shadow: var(--glow); }

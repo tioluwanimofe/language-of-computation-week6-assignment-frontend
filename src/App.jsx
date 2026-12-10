@@ -15,10 +15,12 @@ export default function App() {
   const [page, setPage] = useState('Books')
   const { Page, eyebrow, title } = PAGES[page]
   return (
+    <>
+    <div className="lava" aria-hidden="true"><i /><i /><i /><i /></div>
     <div className="app">
       <header className="topbar">
         <a className="brand" href="/" onClick={(e) => (e.preventDefault(), setPage('Books'))}>
-          <img src="/low-512.png" alt="" width="44" height="44" />
+          <span className="orb-wrap"><img src="/low-512.png" alt="" width="44" height="44" /></span>
           <span>
             <span className="brand__name">Library</span>
             <span className="brand__sub">Light of the World</span>
@@ -51,5 +53,6 @@ export default function App() {
         React + Vite frontend, FastAPI backend on <code>127.0.0.1:8000</code>
       </footer>
     </div>
+    </>
   )
 }
