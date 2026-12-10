@@ -18,3 +18,7 @@
 .dialog h2 { font: 800 24px/1.1 var(--f-display); font-stretch: 82%; margin: 0; }
 .dialog label { display: flex; flex-direction: column; gap: 6px; font: 600 12px var(--f-mono); text-transform: uppercase; letter-spacing: 0.1em; color: var(--ink-2); }
 @keyframes fade { from { opacity: 0; } }
+.book-card { border-color: var(--line); }
+.book-card:hover { border-color: var(--neon); box-shadow: var(--glow); }
+.no-cover { background: linear-gradient(150deg, var(--neon), var(--neon-3)); color: #05050a; }
+.dialog { border-color: var(--neon); box-shadow: var(--glow); }

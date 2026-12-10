@@ -97,3 +97,34 @@ td input { min-height: 38px; width: 100%; }
 }
 .panel strong { font: 800 18px var(--f-display); font-stretch: 85%; margin-right: 4px; }
 .panel form, form.row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+
+/* ---------- Neon layer ---------- */
+.topbar { background: rgb(10 10 20 / 0.72); border-color: var(--line); box-shadow: var(--shadow); }
+.brand img { box-shadow: var(--glow); }
+.brand__sub, .eyebrow { color: var(--neon); text-shadow: 0 0 10px hsl(var(--hue) 100% 60% / 0.7); }
+.display {
+  background: linear-gradient(90deg, var(--ink) 0%, var(--neon) 55%, var(--neon-2) 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 0 18px hsl(var(--hue) 100% 55% / 0.35));
+}
+.tabs { background: var(--surface); }
+.tabs button.on { background: var(--neon); color: var(--accent-ink); box-shadow: var(--glow); }
+.cycle-toggle {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px;
+  border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--ink-2);
+  font: 600 12px var(--f-mono); text-transform: uppercase; letter-spacing: 0.08em;
+}
+.cycle-toggle:hover { color: var(--ink); border-color: var(--neon); }
+.cycle-dot { width: 10px; height: 10px; border-radius: 50%; background: conic-gradient(var(--neon), var(--neon-2), var(--neon-3), var(--neon)); box-shadow: var(--glow); }
+.btn.primary, .btn.primary:hover:not(:disabled) { background: var(--neon); border-color: var(--neon); box-shadow: var(--glow); }
+.btn:hover:not(:disabled), .pager button:hover:not(:disabled) { border-color: var(--neon); box-shadow: var(--glow-soft); }
+input:focus, select:focus { border-color: var(--neon); box-shadow: var(--glow-soft); }
+select option { background: var(--surface); color: var(--ink); }
+.panel { background: linear-gradient(135deg, hsl(var(--hue) 100% 50% / 0.12), var(--surface) 65%); border-color: var(--line); }
+table, .panel, .book-card { background-color: rgb(14 14 26 / 0.85); }
+th { background: var(--surface-2); color: var(--neon); }
+tbody tr:hover { background: hsl(var(--hue) 100% 50% / 0.07); }
+.badge.ok { text-shadow: 0 0 8px rgb(77 255 154 / 0.6); }
+.badge.late { text-shadow: 0 0 8px rgb(255 77 141 / 0.6); }
+.foot { border-color: var(--line); }
+@media (max-width: 720px) { .cycle-toggle { font-size: 0; gap: 0; padding: 0 12px; } }

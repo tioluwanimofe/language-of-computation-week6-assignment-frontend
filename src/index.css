@@ -1,53 +1,54 @@
-/* Design tokens. Colors come from the L.O.W. logo: cyan ring, globe blue, leaf green,
-   lilac banner, sunny yellow, blush pink, cream controller. */
+/* Neon theme: a dark room lit by one neon color that keeps cycling through the spectrum.
+   --hue animates 0 → 360 forever; every accent, glow and border is built from it. */
+@property --hue {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 190;
+}
 :root {
   --f-display: 'Archivo', 'Arial Narrow', system-ui, sans-serif;
   --f-body: 'Atkinson Hyperlegible', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --f-mono: 'JetBrains Mono', ui-monospace, Consolas, monospace;
 
-  --ground: #fff9ee; --surface: #ffffff; --surface-2: #fdf3df; --surface-3: #f4e9d2;
-  --ink: #13243b; --ink-2: #4b5a6d; --ink-3: #7d8796; --line: #eadfc8;
-  --accent: #0b8f99; --accent-fill: #5ce1e6; --accent-ink: #072a2e; --accent-soft: #d9f7f8;
-  --blue: #4a8bd0; --green: #6fbf3f; --lilac: #f2e4fb; --yellow: #f3c94f; --pink: #ffc3d1;
-  --ok: #1f7a3a; --ok-soft: #e1f5d3; --warn: #8a5a00; --warn-soft: #fdf0c7;
-  --danger: #b42346; --danger-soft: #ffe3ea;
-  --shadow: 0 1px 2px rgb(19 36 59 / 0.06), 0 12px 32px -16px rgb(19 36 59 / 0.25);
+  --hue: 190;
+  --neon: hsl(var(--hue) 100% 60%);
+  --neon-2: hsl(calc(var(--hue) + 120) 100% 62%);
+  --neon-3: hsl(calc(var(--hue) + 240) 100% 64%);
+  --glow: 0 0 6px hsl(var(--hue) 100% 60% / 0.9), 0 0 22px hsl(var(--hue) 100% 55% / 0.55), 0 0 48px hsl(var(--hue) 100% 50% / 0.3);
+  --glow-soft: 0 0 18px hsl(var(--hue) 100% 55% / 0.35);
+
+  --ground: #06060c; --surface: #0e0e1a; --surface-2: #141426; --surface-3: #1c1c34;
+  --ink: #f3f4ff; --ink-2: #b4b8d6; --ink-3: #7a7fa3;
+  --line: hsl(var(--hue) 60% 50% / 0.28);
+  --accent: var(--neon); --accent-fill: var(--neon); --accent-ink: #05050a;
+  --accent-soft: hsl(var(--hue) 100% 60% / 0.14);
+  --blue: var(--neon-2); --lilac: hsl(var(--hue) 70% 20% / 0.5);
+  --ok: #4dff9a; --ok-soft: rgb(77 255 154 / 0.12);
+  --warn: #ffd23f; --warn-soft: rgb(255 210 63 / 0.12);
+  --danger: #ff4d8d; --danger-soft: rgb(255 77 141 / 0.14);
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.5), 0 18px 40px -20px rgb(0 0 0 / 0.9), var(--glow-soft);
   --radius: 14px;
-  color-scheme: light;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) {
-    --ground: #0b1424; --surface: #12203a; --surface-2: #182a48; --surface-3: #22365a;
-    --ink: #eef4fb; --ink-2: #aab8cb; --ink-3: #7889a1; --line: #24385a;
-    --accent: #5ce1e6; --accent-fill: #5ce1e6; --accent-ink: #062226; --accent-soft: #123a44;
-    --blue: #79aee6; --green: #97db64; --lilac: #2c2442; --yellow: #f3c94f; --pink: #ff9fb5;
-    --ok: #97db64; --ok-soft: #1b3320; --warn: #f3c94f; --warn-soft: #3a2f10;
-    --danger: #ff8fa8; --danger-soft: #3d1a25;
-    --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 16px 40px -18px rgb(0 0 0 / 0.8);
-    color-scheme: dark;
-  }
-}
-:root[data-theme='dark'] {
-  --ground: #0b1424; --surface: #12203a; --surface-2: #182a48; --surface-3: #22365a;
-  --ink: #eef4fb; --ink-2: #aab8cb; --ink-3: #7889a1; --line: #24385a;
-  --accent: #5ce1e6; --accent-fill: #5ce1e6; --accent-ink: #062226; --accent-soft: #123a44;
-  --blue: #79aee6; --green: #97db64; --lilac: #2c2442; --yellow: #f3c94f; --pink: #ff9fb5;
-  --ok: #97db64; --ok-soft: #1b3320; --warn: #f3c94f; --warn-soft: #3a2f10;
-  --danger: #ff8fa8; --danger-soft: #3d1a25;
-  --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 16px 40px -18px rgb(0 0 0 / 0.8);
   color-scheme: dark;
+  animation: hue-cycle 14s linear infinite;
 }
+:root[data-cycle='off'] { animation-play-state: paused; }
+@keyframes hue-cycle { from { --hue: 190; } to { --hue: 550; } }
 
 * { box-sizing: border-box; }
 html { background: var(--ground); }
 body {
-  margin: 0; min-height: 100vh; background: var(--ground); color: var(--ink);
-  font: 16px/1.5 var(--f-body);
-  transition: background-color 0.35s ease, color 0.35s ease;
+  margin: 0; min-height: 100vh; color: var(--ink); font: 16px/1.5 var(--f-body);
+  background:
+    radial-gradient(900px 500px at 10% -10%, hsl(var(--hue) 100% 50% / 0.16), transparent 60%),
+    radial-gradient(800px 600px at 110% 20%, hsl(calc(var(--hue) + 120) 100% 50% / 0.12), transparent 60%),
+    radial-gradient(700px 500px at 50% 120%, hsl(calc(var(--hue) + 240) 100% 50% / 0.12), transparent 60%),
+    var(--ground);
+  background-attachment: fixed;
 }
 img { max-width: 100%; }
 button { font: inherit; cursor: pointer; }
-:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 8px; }
+:focus-visible { outline: 2px solid var(--neon); outline-offset: 2px; border-radius: 8px; box-shadow: var(--glow); }
 @media (prefers-reduced-motion: reduce) {
+  :root { animation: none; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
