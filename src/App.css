@@ -135,3 +135,9 @@ table, .book-card { background: var(--surface); backdrop-filter: blur(6px); }
 th { background: var(--surface-2); color: var(--neon); }
 tbody tr:hover { background: color-mix(in srgb, var(--neon) 7%, transparent); }
 .foot { border-color: var(--line); }
+
+/* Glow buttons: dark fill, 1.5px rainbow border, blurred rainbow halo */
+.btn.primary { position: relative; isolation: isolate; background: var(--solid); color: var(--ink); border: 0; }
+.btn.primary::before { content: ''; position: absolute; inset: 0; padding: 1.5px; border-radius: inherit; background: var(--rainbow); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; z-index: -1; }
+.btn.primary::after { content: ''; position: absolute; inset: -2px; border-radius: inherit; background: var(--rainbow); filter: blur(12px); opacity: 0.45; z-index: -2; transition: opacity 0.25s; }
+.btn.primary:hover:not(:disabled)::after { opacity: 0.8; }
