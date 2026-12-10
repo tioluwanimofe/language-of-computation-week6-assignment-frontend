@@ -1,2 +1,63 @@
-:root { font-family: system-ui, sans-serif; line-height: 1.5; color-scheme: light dark; }
-body { margin: 0; }
+/* Neon theme matched to Tio's Planner: near-black room, rainbow palette, drifting "lava lamp"
+   light, glass panels. The neon accent cycles through the rainbow automatically. */
+@property --neon { syntax: '<color>'; inherits: true; initial-value: #4dabf7; }
+@property --neon-2 { syntax: '<color>'; inherits: true; initial-value: #9775fa; }
+:root {
+  --f-display: 'Outfit', system-ui, sans-serif;
+  --f-body: 'Outfit', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --f-mono: 'JetBrains Mono', ui-monospace, Consolas, monospace;
+
+  --rainbow: linear-gradient(90deg, #ff6b6b, #ffa94d, #ffd43b, #69db7c, #4dabf7, #9775fa, #f783ac);
+  --rainbow-conic: conic-gradient(#ff6b6b, #ffa94d, #ffd43b, #69db7c, #4dabf7, #9775fa, #f783ac, #ff6b6b);
+  --neon: #4dabf7; --neon-2: #9775fa; --neon-3: #f783ac;
+  --glow: 0 0 6px color-mix(in srgb, var(--neon) 90%, transparent), 0 0 22px color-mix(in srgb, var(--neon) 55%, transparent), 0 0 48px color-mix(in srgb, var(--neon) 28%, transparent);
+  --glow-soft: 0 0 18px color-mix(in srgb, var(--neon) 30%, transparent);
+
+  --ground: #0a0a12; --surface: rgba(255, 255, 255, 0.045); --surface-2: rgba(255, 255, 255, 0.07); --surface-3: rgba(255, 255, 255, 0.1);
+  --solid: #17162a;
+  --ink: #efeef8; --ink-2: #a09eb8; --ink-3: #6f6d88;
+  --line: rgba(255, 255, 255, 0.09); --line-2: rgba(255, 255, 255, 0.16);
+  --accent: var(--neon); --accent-fill: var(--neon); --accent-ink: #0a0a12;
+  --accent-soft: color-mix(in srgb, var(--neon) 16%, transparent);
+  --blue: #4dabf7; --lilac: rgba(151, 117, 250, 0.12);
+  --ok: #69db7c; --ok-soft: rgba(105, 219, 124, 0.13);
+  --warn: #ffb86b; --warn-soft: rgba(255, 184, 107, 0.13);
+  --danger: #ff7b8a; --danger-soft: rgba(255, 123, 138, 0.14);
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.5), 0 18px 40px -20px rgb(0 0 0 / 0.9);
+  --radius: 14px;
+  color-scheme: dark;
+  animation: neon-cycle 14s linear infinite;
+}
+@keyframes neon-cycle {
+  0%, 100% { --neon: #4dabf7; --neon-2: #9775fa; }
+  14% { --neon: #9775fa; --neon-2: #f783ac; }
+  28% { --neon: #f783ac; --neon-2: #ff6b6b; }
+  42% { --neon: #ff6b6b; --neon-2: #ffa94d; }
+  57% { --neon: #ffa94d; --neon-2: #ffd43b; }
+  71% { --neon: #ffd43b; --neon-2: #69db7c; }
+  85% { --neon: #69db7c; --neon-2: #4dabf7; }
+}
+
+* { box-sizing: border-box; }
+html { background: var(--ground); }
+body { margin: 0; min-height: 100vh; color: var(--ink); font: 16px/1.5 var(--f-body); background: var(--ground); }
+img { max-width: 100%; }
+button { font: inherit; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--neon); outline-offset: 2px; border-radius: 8px; }
+
+/* Lava lamp: four big blurred lights drifting behind everything */
+.lava { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.lava i { position: absolute; width: 46vmax; height: 46vmax; border-radius: 50%; filter: blur(90px); opacity: 0.22; animation: drift 46s ease-in-out infinite alternate; }
+.lava i:nth-child(1) { background: #9775fa; left: -12vmax; top: -14vmax; animation-duration: 44s; }
+.lava i:nth-child(2) { background: #f783ac; right: -14vmax; top: 8vmax; animation-duration: 52s; animation-delay: -12s; }
+.lava i:nth-child(3) { background: #4dabf7; left: 18vmax; bottom: -20vmax; animation-duration: 60s; animation-delay: -24s; }
+.lava i:nth-child(4) { background: #ffa94d; right: 10vmax; bottom: -10vmax; animation-duration: 38s; animation-delay: -6s; opacity: 0.16; }
+@keyframes drift {
+  0% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(10vmax, 6vmax) scale(1.15); }
+  100% { transform: translate(-6vmax, 12vmax) scale(0.92); }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { animation: none; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
