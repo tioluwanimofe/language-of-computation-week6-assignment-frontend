@@ -18,7 +18,7 @@
     <script>
       // Apply the saved pause setting before the first paint.
       try {
-        if (localStorage.getItem('cycle') === 'off') document.documentElement.dataset.cycle = 'off'
+        localStorage.removeItem('cycle')
       } catch (e) {}
     </script>
   </head>

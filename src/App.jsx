@@ -2,7 +2,6 @@ import { useState } from 'react'
 import Books from './pages/Books.jsx'
 import Members from './pages/Members.jsx'
 import Loans from './pages/Loans.jsx'
-import ThemeToggle from './components/ThemeToggle.jsx'
 import './App.css'
 
 const PAGES = {
@@ -38,7 +37,6 @@ export default function App() {
             </button>
           ))}
         </nav>
-        <ThemeToggle />
       </header>
       <main>
         <div className="page-head" key={page}>

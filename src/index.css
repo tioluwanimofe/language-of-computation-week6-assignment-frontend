@@ -28,8 +28,6 @@
   color-scheme: dark;
   animation: neon-cycle 14s linear infinite;
 }
-:root[data-cycle='off'] { animation-play-state: paused; }
-:root[data-cycle='off'] .lava i, :root[data-cycle='off'] .orb-wrap::before { animation-play-state: paused; }
 @keyframes neon-cycle {
   0%, 100% { --neon: #4dabf7; --neon-2: #9775fa; }
   14% { --neon: #9775fa; --neon-2: #f783ac; }
