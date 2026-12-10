@@ -4,10 +4,15 @@
 export const API_URL = import.meta.env.VITE_API_URL ?? 'http://127.0.0.1:8000'
 
 export async function api(path, options = {}) {
-  const res = await fetch(`${API_URL}${path}`, {
-    headers: { 'Content-Type': 'application/json' },
-    ...options,
-  })
+  let res
+  try {
+    res = await fetch(`${API_URL}${path}`, {
+      headers: { 'Content-Type': 'application/json' },
+      ...options,
+    })
+  } catch {
+    throw new Error(`can't reach the backend at ${API_URL}. Is it running?`)
+  }
   const body = res.status === 204 ? null : await res.json().catch(() => null)
   if (!res.ok) {
     const detail = body?.detail
