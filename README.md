@@ -1,8 +1,22 @@
 # Language of Computation — Week 6 Assignment (Frontend)
 
 The React + Vite frontend for a small library with **books**, **members** and **loans**.
-It talks to the FastAPI backend:
-<https://github.com/MForte-AI/language-of-computation-week6-assignment-backend>
+Built by **Tio Adesanya** (frontend) and **Melissa Forte** (backend) for the Language of
+Computation course, Module 6.
+
+It talks to the FastAPI backend. Melissa wrote it:
+<https://github.com/MForte-AI/language-of-computation-week6-assignment-backend>.
+The online version runs from Tio's fork, so the live site stays stable:
+<https://github.com/tioluwanimofe/language-of-computation-week6-assignment-backend>.
+
+## Online
+
+- **Frontend:** Netlify builds this repository (`netlify.toml`). Set the environment variable
+  `VITE_API_URL` to the backend's address, for example `https://library-api.onrender.com`.
+- **Backend:** Render (free web service) with a Neon Postgres database. See the backend README.
+- The free backend sleeps when nobody visits. The site shows "Waking up the server…" and
+  reloads its data once the server answers, which can take up to a minute.
+- Online, the load test is capped at 300 users for 60 seconds and only reads data.
 
 ## Run it
 

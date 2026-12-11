@@ -1,0 +1,9 @@
+# Netlify builds the React app and serves the dist folder.
+# Set VITE_API_URL in Netlify (Site configuration → Environment variables)
+# to the Render API address, e.g. https://library-api.onrender.com
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
