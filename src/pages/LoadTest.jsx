@@ -1,13 +1,16 @@
 import { useEffect, useRef, useState } from 'react'
-import { api } from '../api.js'
+import { api, IS_ONLINE } from '../api.js'
 import { LoadTest as Engine, ACTIONS, WRITE_ACTION } from '../loadtest/engine.js'
 import './LoadTest.css'
+
+// Online, the backend is a small free server shared with every visitor, so keep tests gentle.
+const LIMITS = IS_ONLINE ? { users: 300, duration: 60, conns: 6, writes: false } : { users: 5000, duration: 300, conns: 32, writes: true }
 
 const STATE_LABEL = ['Not on the site', 'Reading / thinking', 'Waiting in line', 'Request in flight', 'Got an error']
 
 // Watch thousands of virtual users use the library, and every request they send to the backend.
 export default function LoadTest() {
-  const [users, setUsers] = useState(1000)
+  const [users, setUsers] = useState(IS_ONLINE ? 200 : 1000)
   const [durationSec, setDuration] = useState(60)
   const [thinkMs, setThink] = useState(3000)
   const [maxConnections, setConns] = useState(6)
@@ -74,11 +77,11 @@ export default function LoadTest() {
         <form onSubmit={(e) => (e.preventDefault(), running ? stop() : start())}>
           <label>
             Virtual users <b>{users.toLocaleString()}</b>
-            <input type="range" min="10" max="5000" step="10" value={users} disabled={running} onChange={(e) => setUsers(+e.target.value)} />
+            <input type="range" min="10" max={LIMITS.users} step="10" value={users} disabled={running} onChange={(e) => setUsers(+e.target.value)} />
           </label>
           <label>
             Duration <b>{durationSec}s</b>
-            <input type="range" min="10" max="300" step="10" value={durationSec} disabled={running} onChange={(e) => setDuration(+e.target.value)} />
+            <input type="range" min="10" max={LIMITS.duration} step="10" value={durationSec} disabled={running} onChange={(e) => setDuration(+e.target.value)} />
           </label>
           <label>
             Think time <b>{(thinkMs / 1000).toFixed(1)}s</b>
@@ -86,12 +89,14 @@ export default function LoadTest() {
           </label>
           <label>
             Open connections <b>{maxConnections}</b>
-            <input type="range" min="1" max="32" value={maxConnections} disabled={running} onChange={(e) => setConns(+e.target.value)} />
+            <input type="range" min="1" max={LIMITS.conns} value={maxConnections} disabled={running} onChange={(e) => setConns(+e.target.value)} />
           </label>
+          {LIMITS.writes && (
           <label className="lt-check">
             <input type="checkbox" checked={writes} disabled={running} onChange={(e) => setWrites(e.target.checked)} />
             Include lending (each lend is returned right away)
           </label>
+          )}
           <button className={`btn ${running ? 'danger' : 'primary'} lt-go`}>{running ? 'Stop test' : 'Start load test'}</button>
         </form>
         <div className="lt-progress" aria-hidden="true">
@@ -197,6 +202,7 @@ export default function LoadTest() {
         The users run in this browser tab. A browser only keeps a few connections open to one server, so most
         users wait in line, just like real visitors would if the server were busy. "Backend time" is how long the
         server took to answer once a request was sent.
+        {IS_ONLINE && ' Online, the backend is a small free server, so tests are capped at 300 users for 60 seconds and only read data.'}
       </p>
     </section>
   )

@@ -4,6 +4,7 @@ import Members from './pages/Members.jsx'
 import Loans from './pages/Loans.jsx'
 import LoadTest from './pages/LoadTest.jsx'
 import './pages/LoadTest.css'
+import WakeBanner from './components/WakeBanner.jsx'
 import './App.css'
 
 const PAGES = {
@@ -16,6 +17,7 @@ const TABS = ['Books', 'Members', 'Loans']
 
 export default function App() {
   const [page, setPage] = useState('Books')
+  const [reload, setReload] = useState(0)
   const { Page, eyebrow, title } = page === 'LoadTest' ? LOAD_TEST : PAGES[page]
   return (
     <>
@@ -49,16 +51,18 @@ export default function App() {
         </button>
       </header>
       <main>
+        <WakeBanner onWoke={() => setReload((n) => n + 1)} />
         <div className="page-head" key={page}>
           <p className="eyebrow">{eyebrow}</p>
           <h1 className="display">{title}</h1>
         </div>
-        <div className="page" key={page + '-body'}>
+        <div className="page" key={`${page}-body-${reload}`}>
           <Page />
         </div>
       </main>
       <footer className="foot">
-        React + Vite frontend, FastAPI backend on <code>127.0.0.1:8000</code>
+        Built by Tio Adesanya (frontend) and Melissa Forte (backend) · React + Vite, FastAPI, PostgreSQL ·{' '}
+        <a href="https://github.com/tioluwanimofe/language-of-computation-week6-assignment-frontend">source</a>
       </footer>
     </div>
     </>
