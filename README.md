@@ -11,6 +11,8 @@ The online version runs from Tio's fork, so the live site stays stable:
 
 ## Online
 
+**Live site: <https://neon-library.netlify.app>**
+
 - **Frontend:** Netlify builds this repository (`netlify.toml`). Set the environment variable
   `VITE_API_URL` to the backend's address, for example `https://library-api.onrender.com`.
 - **Backend:** Render (free web service) with a Neon Postgres database. See the backend README.
