@@ -2,6 +2,8 @@ import { useState } from 'react'
 import Books from './pages/Books.jsx'
 import Members from './pages/Members.jsx'
 import Loans from './pages/Loans.jsx'
+import LoadTest from './pages/LoadTest.jsx'
+import './pages/LoadTest.css'
 import './App.css'
 
 const PAGES = {
@@ -9,10 +11,12 @@ const PAGES = {
   Members: { Page: Members, eyebrow: 'The people', title: 'Library members' },
   Loans: { Page: Loans, eyebrow: 'The desk', title: 'Lend and check back in' },
 }
+const LOAD_TEST = { Page: LoadTest, eyebrow: 'Load test', title: 'Thousands of users, live' }
+const TABS = ['Books', 'Members', 'Loans']
 
 export default function App() {
   const [page, setPage] = useState('Books')
-  const { Page, eyebrow, title } = PAGES[page]
+  const { Page, eyebrow, title } = page === 'LoadTest' ? LOAD_TEST : PAGES[page]
   return (
     <>
     <div className="lava" aria-hidden="true"><i /><i /><i /><i /></div>
@@ -26,7 +30,7 @@ export default function App() {
           </span>
         </a>
         <nav className="tabs" aria-label="Sections">
-          {Object.keys(PAGES).map((name) => (
+          {TABS.map((name) => (
             <button
               key={name}
               className={name === page ? 'on' : ''}
@@ -37,6 +41,12 @@ export default function App() {
             </button>
           ))}
         </nav>
+        <button className={`lt-open ${page === 'LoadTest' ? 'on' : ''}`} onClick={() => setPage('LoadTest')}>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M3 12h4l3-8 4 16 3-8h4" />
+          </svg>
+          Load test
+        </button>
       </header>
       <main>
         <div className="page-head" key={page}>
